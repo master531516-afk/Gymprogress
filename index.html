@@ -3,525 +3,400 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101310">
 <title>GymProgress</title>
 <style>
-:root {
-  --bg:#101310;
-  --panel:#1a1e1a;
-  --panel2:#222822;
-  --green:#b7f34a;
-  --text:#f2f5ed;
-  --muted:#929b90;
-  --line:#303830;
-  --red:#ff6b6b;
-}
+:root{--bg:#101310;--panel:#1b201b;--panel2:#252c25;--green:#b7f34a;--text:#f4f6ef;--muted:#929b90;--line:#343c34;--red:#ff7777}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:95px;
-}
-header{
-  padding:22px 18px 14px;display:flex;
-  align-items:center;justify-content:space-between;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--green)}
-.sub{font-size:12px;color:var(--muted);margin-top:4px}
-.container{padding:0 16px;max-width:650px;margin:auto}
-h2{font-size:20px;margin:18px 0 12px}
-h3{font-size:16px;margin:0 0 12px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:17px;padding:16px;margin-bottom:13px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{padding:22px 18px 15px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}
+.subtitle{color:var(--muted);font-size:12px;margin-top:4px}
+.container{max-width:680px;margin:auto;padding:0 15px}
+.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:17px 0 13px}h3{font-size:16px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:var(--panel2);border-radius:14px;padding:14px}
-.stat strong{display:block;font-size:23px;color:var(--green);margin-top:5px}
+.stat{background:var(--panel2);border-radius:13px;padding:14px}
+.stat strong{display:block;color:var(--green);font-size:24px;margin-top:5px}
 .stat small{color:var(--muted)}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
-input,select,textarea{
-  width:100%;padding:13px;border-radius:11px;
-  border:1px solid var(--line);background:#111611;color:var(--text);
-  font-size:16px;outline:none;
-}
-input:focus,select:focus{border-color:var(--green)}
-button{
-  border:0;border-radius:12px;padding:13px 15px;
-  background:var(--green);color:#11160c;font-size:15px;
-  font-weight:800;cursor:pointer;
-}
-button.secondary{
-  background:var(--panel2);color:var(--text);
-  border:1px solid var(--line);
-}
-button.danger{background:#3a2020;color:#ffaaaa}
-button.full{width:100%;margin-top:15px}
-.row{display:flex;gap:9px}
-.row>*{flex:1;min-width:0}
-.tabs{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#171b17;border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;
-  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-  z-index:5;
-}
-.tab{
-  color:var(--muted);font-size:10px;text-align:center;
-  padding:5px 2px;flex:1;cursor:pointer;
-}
-.tab span{display:block;font-size:20px;margin-bottom:3px}
-.tab.active{color:var(--green)}
-.page{display:none}
-.page.active{display:block}
-.item{
-  background:var(--panel2);border-radius:12px;
-  padding:13px;margin:9px 0;
-}
-.item strong{display:block;margin-bottom:5px}
-.item small{color:var(--muted)}
-.item .right{float:right;color:var(--green);font-weight:800}
-.pill{
-  display:inline-block;background:#29351c;color:var(--green);
-  padding:5px 9px;border-radius:20px;font-size:11px;margin:3px;
-}
-.muted{color:var(--muted)}
-.big-time{font-size:55px;font-weight:900;text-align:center;color:var(--green);padding:20px}
-canvas{width:100%;height:220px;display:block}
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#111611;color:var(--text);font-size:16px;outline:none}
+button{border:0;border-radius:11px;padding:13px 15px;background:var(--green);color:#11160c;font-size:14px;font-weight:800;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.danger{background:#402222;color:#ffaaaa}
+button.full{width:100%;margin-top:13px}
+.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#171b17;border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tab{flex:1;min-width:48px;color:var(--muted);font-size:10px;text-align:center;padding:5px 1px;cursor:pointer}
+.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--green)}
+.item{background:var(--panel2);border-radius:12px;padding:13px;margin:9px 0}
+.item strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}
+.pill{display:inline-block;background:#29351c;color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px;margin:3px}
 .empty{text-align:center;color:var(--muted);padding:24px 8px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.big-time{font-size:58px;font-weight:900;text-align:center;color:var(--green);padding:20px}
+canvas{width:100%;height:220px;display:block}
+.exercise-list{max-height:270px;overflow:auto;margin-top:10px}
+.exercise-option{padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.exercise-option:active{background:var(--panel2)}
+.exercise-option.selected{color:var(--green)}
+.small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <div class="logo">GYM<span>PROGRESS</span></div>
-    <div class="sub">Твой путь к лучшей форме</div>
-  </div>
-  <div style="font-size:25px">🏋️</div>
+<div>
+<div class="logo">GYM<span>PROGRESS</span></div>
+<div class="subtitle">Твой путь к лучшей форме</div>
+</div>
+<div style="font-size:26px">🏋️</div>
 </header>
 
 <main class="container">
 
 <section class="page active" id="home">
-  <h2>Главная</h2>
-  <div class="card">
-    <div class="muted">Твой тренировочный прогресс</div>
-    <div class="stats" style="margin-top:13px">
-      <div class="stat"><small>Тренировок</small><strong id="totalWorkouts">0</strong></div>
-      <div class="stat"><small>Общий объём</small><strong id="totalVolume">0</strong><small>кг</small></div>
-      <div class="stat"><small>Упражнений</small><strong id="totalExercises">0</strong></div>
-      <div class="stat"><small>Лучший вес</small><strong id="bestWeight">0</strong><small>кг</small></div>
-    </div>
-  </div>
-  <div class="card">
-    <h3>Последняя тренировка</h3>
-    <div id="lastWorkout" class="muted">Пока нет записей. Добавь первую тренировку!</div>
-  </div>
-  <button class="full" onclick="showPage('add')">＋ Добавить тренировку</button>
+<h2>Главная</h2>
+<div class="card">
+<div class="muted">Твой прогресс</div>
+<div class="stats" style="margin-top:13px">
+<div class="stat"><small>Тренировок</small><strong id="totalWorkouts">0</strong></div>
+<div class="stat"><small>Общий объём</small><strong id="totalVolume">0</strong><small>кг</small></div>
+<div class="stat"><small>Упражнений</small><strong id="totalExercises">0</strong></div>
+<div class="stat"><small>Лучший вес</small><strong id="bestWeight">0</strong><small>кг</small></div>
+</div>
+</div>
+<div class="card">
+<h3>Последняя тренировка</h3>
+<div id="lastWorkout" class="muted">Пока нет записей.</div>
+</div>
+<button class="full" onclick="showPage('add')">＋ Добавить тренировку</button>
 </section>
 
 <section class="page" id="add">
-  <h2>Новая запись</h2>
-  <div class="card">
-    <label>Дата тренировки</label>
-    <input type="date" id="workDate">
-    <label>Название упражнения</label>
-    <input id="exercise" placeholder="Например, жим лёжа">
-    <div class="row">
-      <div><label>Вес (кг)</label><input id="weight" type="number" min="0" step="0.5" placeholder="Например, 60"></div>
-      <div><label>Повторения</label><input id="reps" type="number" min="1" placeholder="10"></div>
-      <div><label>Подходы</label><input id="sets" type="number" min="1" placeholder="3"></div>
-    </div>
-    <button class="full" onclick="addWorkout()">Сохранить тренировку</button>
-  </div>
-  <div class="card">
-    <h3>Подсказка</h3>
-    <div class="muted">Записывай каждое упражнение отдельно. Так будет проще отслеживать рост рабочего веса и объёма.</div>
-  </div>
+<h2>Новая запись</h2>
+<div class="card">
+<label>Дата</label>
+<input type="date" id="workDate">
+<label>Группа мышц</label>
+<select id="muscleGroup" onchange="renderExerciseList()">
+<option value="Все">Все группы</option>
+<option>Грудь</option><option>Спина</option><option>Ноги</option>
+<option>Плечи</option><option>Бицепс</option><option>Трицепс</option>
+<option>Пресс</option><option>Икры</option><option>Ягодицы</option>
+<option>Предплечья</option>
+</select>
+<label>Поиск упражнения</label>
+<input id="exerciseSearch" placeholder="Например, жим лёжа" oninput="renderExerciseList()">
+<div class="exercise-list" id="exerciseList"></div>
+<label>Выбранное упражнение</label>
+<input id="exercise" placeholder="Выбери упражнение или введи своё">
+<div class="row">
+<div><label>Вес (кг)</label><input id="weight" type="number" min="0" step="0.5" placeholder="60"></div>
+<div><label>Повторения</label><input id="reps" type="number" min="1" placeholder="10"></div>
+<div><label>Подходы</label><input id="sets" type="number" min="1" placeholder="3"></div>
+</div>
+<button class="full" onclick="addWorkout()">Сохранить упражнение</button>
+</div>
+<div class="card">
+<h3>Совет</h3>
+<div class="muted">Каждое упражнение сохраняется отдельно. В дальнейшем можно сравнивать рабочий вес и объём.</div>
+</div>
 </section>
 
 <section class="page" id="history">
-  <h2>История</h2>
-  <div class="card">
-    <div id="historyList"></div>
-  </div>
-  <div class="card">
-    <h3>Резервная копия</h3>
-    <p class="muted">Сохрани свои записи в файл, чтобы не потерять их.</p>
-    <button class="full" onclick="exportData()">Экспорт резервной копии</button>
-    <label>Восстановить из JSON-файла</label>
-    <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
-  </div>
+<h2>История тренировок</h2>
+<div class="card"><div id="historyList"></div></div>
+<div class="card">
+<h3>Резервная копия</h3>
+<p class="muted">Сохраняй данные в файл, чтобы не потерять историю.</p>
+<button class="full" onclick="exportData()">Скачать резервную копию</button>
+<label>Восстановить из файла</label>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
+</div>
 </section>
 
 <section class="page" id="charts">
-  <h2>Прогресс</h2>
-  <div class="card">
-    <h3>Изменение рабочего веса</h3>
-    <label>Упражнение</label>
-    <select id="chartExercise" onchange="drawChart()"></select>
-    <canvas id="chart" width="600" height="300"></canvas>
-    <div id="chartInfo" class="muted"></div>
-  </div>
+<h2>Графики прогресса</h2>
+<div class="card">
+<label>Упражнение</label>
+<select id="chartExercise" onchange="drawChart()"></select>
+<canvas id="chart" width="600" height="300"></canvas>
+<div id="chartInfo" class="muted"></div>
+</div>
 </section>
 
 <section class="page" id="programs">
-  <h2>Программы тренировок</h2>
-  <div class="card">
-    <h3>Full Body</h3>
-    <p class="muted">Тренировка всего тела</p>
-    <span class="pill">3 раза в неделю</span>
-    <p>Приседания · Жим лёжа · Тяга блока · Жим плечами · Пресс</p>
-    <button class="full" onclick="useProgram('Full Body','Приседания, Жим лёжа, Тяга блока, Жим плечами, Пресс')">Выбрать программу</button>
-  </div>
-  <div class="card">
-    <h3>Push – Pull – Legs</h3>
-    <p class="muted">Разделение по группам мышц</p>
-    <span class="pill">3–6 раз в неделю</span>
-    <p>Push: грудь, плечи, трицепс</p>
-    <p>Pull: спина, бицепс</p>
-    <p>Legs: ноги</p>
-    <button class="full" onclick="useProgram('Push-Pull-Legs','Жим лёжа, Жим плечами, Разгибание рук, Тяга блока, Подъём на бицепс, Приседания')">Выбрать программу</button>
-  </div>
-  <div class="card">
-    <h3>Upper – Lower</h3>
-    <p class="muted">Верх и низ тела</p>
-    <span class="pill">4 раза в неделю</span>
-    <p>Upper: грудь, спина, плечи, руки</p>
-    <p>Lower: ноги и ягодицы</p>
-    <button class="full" onclick="useProgram('Upper-Lower','Жим лёжа, Тяга штанги, Жим плечами, Подъём на бицепс, Приседания, Румынская тяга')">Выбрать программу</button>
-  </div>
-  <div class="card" id="programChoice" style="display:none"></div>
+<h2>Программы тренировок</h2>
+<div class="card">
+<h3>Full Body</h3><span class="pill">Всё тело</span>
+<p class="muted">Приседания, жим лёжа, тяга блока, жим плечами, пресс.</p>
+<button class="full" onclick="chooseProgram('Full Body','Приседания со штангой,Жим штанги лёжа,Тяга верхнего блока,Жим гантелей сидя,Скручивания')">Выбрать</button>
+</div>
+<div class="card">
+<h3>Push – Pull – Legs</h3><span class="pill">Три направления</span>
+<p class="muted">Push: грудь, плечи, трицепс. Pull: спина, бицепс. Legs: ноги.</p>
+<button class="full" onclick="chooseProgram('Push-Pull-Legs','Жим штанги лёжа,Махи гантелями в стороны,Разгибание рук на блоке,Тяга верхнего блока,Подъём штанги на бицепс,Приседания со штангой')">Выбрать</button>
+</div>
+<div class="card">
+<h3>Upper – Lower</h3><span class="pill">Верх / низ</span>
+<p class="muted">Верх тела и низ тела в разные тренировочные дни.</p>
+<button class="full" onclick="chooseProgram('Upper-Lower','Жим штанги лёжа,Тяга штанги в наклоне,Жим гантелей сидя,Приседания со штангой,Румынская тяга,Жим ногами')">Выбрать</button>
+</div>
+<div class="card" id="programChoice" style="display:none"></div>
 </section>
 
 <section class="page" id="timer">
-  <h2>Таймер отдыха</h2>
-  <div class="card">
-    <div class="big-time" id="timerDisplay">01:30</div>
-    <div class="row">
-      <button class="secondary" onclick="setTimer(60)">60 сек</button>
-      <button class="secondary" onclick="setTimer(90)">90 сек</button>
-      <button class="secondary" onclick="setTimer(120)">120 сек</button>
-    </div>
-    <button class="full" id="timerButton" onclick="toggleTimer()">Старт</button>
-    <button class="full secondary" onclick="resetTimer()">Сбросить</button>
-  </div>
+<h2>Таймер отдыха</h2>
+<div class="card">
+<div class="big-time" id="timerDisplay">01:30</div>
+<div class="row">
+<button class="secondary" onclick="setTimer(60)">60 сек</button>
+<button class="secondary" onclick="setTimer(90)">90 сек</button>
+<button class="secondary" onclick="setTimer(120)">120 сек</button>
+</div>
+<button class="full" id="timerButton" onclick="toggleTimer()">Старт</button>
+<button class="full secondary" onclick="resetTimer()">Сбросить</button>
+</div>
 </section>
 
 <section class="page" id="body">
-  <h2>Параметры тела</h2>
-  <div class="card">
-    <label>Вес тела (кг)</label>
-    <input type="number" id="bodyWeight" step="0.1" placeholder="Например, 80">
-    <label>Рост (см)</label>
-    <input type="number" id="height" placeholder="Например, 180">
-    <label>Цель</label>
-    <select id="goal">
-      <option value="Набор мышечной массы">Набор мышечной массы</option>
-      <option value="Похудение">Похудение</option>
-      <option value="Поддержание формы">Поддержание формы</option>
-      <option value="Рост силы">Рост силы</option>
-    </select>
-    <button class="full" onclick="saveBody()">Сохранить параметры</button>
-  </div>
-  <div class="card">
-    <h3>Текущая цель</h3>
-    <div id="bodyInfo" class="muted">Пока параметры не заполнены.</div>
-  </div>
+<h2>Параметры тела</h2>
+<div class="card">
+<label>Вес тела (кг)</label><input type="number" id="bodyWeight" step="0.1" placeholder="80">
+<label>Рост (см)</label><input type="number" id="height" placeholder="180">
+<label>Цель</label>
+<select id="goal">
+<option>Набор мышечной массы</option>
+<option>Похудение</option>
+<option>Поддержание формы</option>
+<option>Рост силы</option>
+</select>
+<button class="full" onclick="saveBody()">Сохранить параметры</button>
+</div>
+<div class="card"><h3>Текущие параметры</h3><div id="bodyInfo" class="muted"></div></div>
 </section>
 
 </main>
 
 <nav class="tabs">
-  <div class="tab active" onclick="showPage('home',this)"><span>⌂</span>Главная</div>
-  <div class="tab" onclick="showPage('add',this)"><span>＋</span>Запись</div>
-  <div class="tab" onclick="showPage('history',this)"><span>▤</span>История</div>
-  <div class="tab" onclick="showPage('charts',this)"><span>↗</span>График</div>
-  <div class="tab" onclick="showPage('programs',this)"><span>▦</span>Программы</div>
-  <div class="tab" onclick="showPage('timer',this)"><span>◷</span>Таймер</div>
-  <div class="tab" onclick="showPage('body',this)"><span>◎</span>Тело</div>
+<div class="tab active" onclick="showPage('home',this)"><span>⌂</span>Главная</div>
+<div class="tab" onclick="showPage('add',this)"><span>＋</span>Запись</div>
+<div class="tab" onclick="showPage('history',this)"><span>▤</span>История</div>
+<div class="tab" onclick="showPage('charts',this)"><span>↗</span>График</div>
+<div class="tab" onclick="showPage('programs',this)"><span>▦</span>Программы</div>
+<div class="tab" onclick="showPage('timer',this)"><span>◷</span>Таймер</div>
+<div class="tab" onclick="showPage('body',this)"><span>◎</span>Тело</div>
 </nav>
 
 <script>
 const KEY='gymprogress_v1';
 let data;
-try {
-  data=JSON.parse(localStorage.getItem(KEY)||'{"workouts":[],"body":{}}');
-} catch(e) {
-  data={workouts:[],body:{}};
-}
-if(!Array.isArray(data.workouts)) data.workouts=[];
-if(!data.body || typeof data.body!=='object') data.body={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{"workouts":[],"body":{}}')}catch(e){data={workouts:[],body:{}}}
+if(!Array.isArray(data.workouts))data.workouts=[];
+if(!data.body)data.body={};
 
-function save(){
-  localStorage.setItem(KEY,JSON.stringify(data));
-}
+const catalog={
+"Грудь":[
+"Жим штанги лёжа","Жим штанги на наклонной скамье","Жим штанги на отрицательной скамье","Жим гантелей лёжа","Жим гантелей под углом","Жим гантелей нейтральным хватом","Разводка гантелей лёжа","Разводка гантелей на наклонной скамье","Сведение рук в тренажёре","Кроссовер сверху вниз","Кроссовер снизу вверх","Жим в тренажёре","Отжимания от пола","Отжимания с широким хватом","Отжимания на брусьях","Жим в Смите"
+],
+"Спина":[
+"Подтягивания","Подтягивания обратным хватом","Подтягивания широким хватом","Тяга верхнего блока","Тяга верхнего блока узким хватом","Тяга верхнего блока обратным хватом","Тяга нижнего блока","Горизонтальная тяга","Тяга штанги в наклоне","Тяга гантели одной рукой","Тяга Т-грифа","Становая тяга","Становая тяга сумо","Румынская тяга","Гиперэкстензия","Пуловер в блоке","Тяга в тренажёре с упором грудью","Тяга штанги к поясу"
+],
+"Ноги":[
+"Приседания со штангой","Фронтальные приседания","Приседания в Смите","Гакк-приседания","Жим ногами","Выпады с гантелями","Болгарские приседания","Разгибание ног","Сгибание ног лёжа","Сгибание ног сидя","Становая тяга на прямых ногах","Румынская тяга","Приседания с гантелью","Шаги на платформу","Приседания с собственным весом","Сисси-приседания","Разгибание одной ноги","Сгибание одной ноги"
+],
+"Плечи":[
+"Жим штанги стоя","Жим штанги сидя","Жим гантелей сидя","Жим Арнольда","Махи гантелями в стороны","Махи гантелями перед собой","Обратная разводка гантелей","Разведение рук в тренажёре","Тяга штанги к подбородку","Махи в кроссовере","Махи одной рукой в блоке","Жим в тренажёре на плечи","Подъём диска перед собой"
+],
+"Бицепс":[
+"Подъём штанги на бицепс","Подъём EZ-штанги","Подъём гантелей на бицепс","Молотки с гантелями","Молотки на блоке","Подъём гантелей сидя","Сгибание рук на скамье Скотта","Сгибание рук в кроссовере","Концентрированные сгибания","Подъём гантелей на наклонной скамье","Сгибание рук в тренажёре"
+],
+"Трицепс":[
+"Разгибание рук на блоке","Разгибание рук с канатом","Французский жим","Французский жим с гантелью","Разгибание гантели из-за головы","Жим узким хватом","Отжимания на брусьях","Разгибание одной руки на блоке","Разгибание рук лёжа","Обратные отжимания от скамьи"
+],
+"Пресс":[
+"Скручивания","Обратные скручивания","Подъём ног в висе","Подъём коленей в висе","Планка","Боковая планка","Русские скручивания","Скручивания на блоке","Велосипед","Подъём ног лёжа","Складка","Касание пяток","Пресс в тренажёре","Повороты корпуса в блоке"
+],
+"Икры":[
+"Подъём на носки стоя","Подъём на носки сидя","Подъём на носки в тренажёре","Подъём на носки в жиме ногами","Подъём на носки одной ногой"
+],
+"Ягодицы":[
+"Ягодичный мост","Хип-траст со штангой","Отведение ноги в тренажёре","Отведение ноги в кроссовере","Ягодичный мост на одной ноге","Махи ногой назад","Приседания сумо","Выпады назад"
+],
+"Предплечья":[
+"Сгибание кистей со штангой","Разгибание кистей со штангой","Сгибание кистей с гантелями","Обратные сгибания рук","Фермерская прогулка","Удержание блинов"
+]
+};
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function weightOf(w){return Number(w.weight??w.kg??0)||0}
+function setsOf(w){return Number(w.sets??1)||1}
+function repsOf(w){return Number(w.reps??0)||0}
+function nameOf(w){return String(w.exercise??w.name??'Упражнение')}
+function dateOf(w){return String(w.date??w.createdAt??'').slice(0,10)}
 
 function showPage(id,el){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  if(el) el.classList.add('active');
-  else {
-    const index=['home','add','history','charts','programs','timer','body'].indexOf(id);
-    document.querySelectorAll('.tab')[index]?.classList.add('active');
-  }
-  if(id==='home') updateHome();
-  if(id==='history') renderHistory();
-  if(id==='charts') setupChart();
-  if(id==='body') renderBody();
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+if(el)el.classList.add('active');
+else document.querySelectorAll('.tab')[['home','add','history','charts','programs','timer','body'].indexOf(id)]?.classList.add('active');
+if(id==='home')updateHome();
+if(id==='history')renderHistory();
+if(id==='charts')setupChart();
+if(id==='add')renderExerciseList();
+if(id==='body')renderBody();
 }
+
+function renderExerciseList(){
+const group=document.getElementById('muscleGroup').value;
+const query=document.getElementById('exerciseSearch').value.toLowerCase().trim();
+const list=group==='Все'?Object.values(catalog).flat():catalog[group]||[];
+const filtered=list.filter(x=>x.toLowerCase().includes(query));
+document.getElementById('exerciseList').innerHTML=filtered.length
+?filtered.map(x=>`<div class="exercise-option" onclick="selectExercise('${esc(x).replace(/'/g,"\\'")}')">${esc(x)}</div>`).join('')
+:'<div class="empty">Ничего не найдено. Введи название вручную.</div>';
+}
+function selectExercise(name){document.getElementById('exercise').value=name}
 
 function addWorkout(){
-  const exercise=document.getElementById('exercise').value.trim();
-  const weight=Number(document.getElementById('weight').value);
-  const reps=Number(document.getElementById('reps').value);
-  const sets=Number(document.getElementById('sets').value);
-  const date=document.getElementById('workDate').value;
-
-  if(!exercise || !date || !reps || !sets ||
-     weight<0 || !Number.isFinite(weight)){
-    alert('Заполни название упражнения, дату, повторения и подходы.');
-    return;
-  }
-
-  data.workouts.push({
-    id:Date.now(),
-    date,
-    exercise,
-    weight,
-    reps,
-    sets
-  });
-  save();
-
-  document.getElementById('exercise').value='';
-  document.getElementById('weight').value='';
-  document.getElementById('reps').value='';
-  document.getElementById('sets').value='';
-  alert('Тренировка сохранена!');
-  showPage('home');
+const exercise=document.getElementById('exercise').value.trim();
+const weight=Number(document.getElementById('weight').value);
+const reps=Number(document.getElementById('reps').value);
+const sets=Number(document.getElementById('sets').value);
+const date=document.getElementById('workDate').value;
+if(!exercise||!date||!reps||!sets||weight<0||!Number.isFinite(weight)){
+alert('Заполни упражнение, дату, вес, повторения и подходы.');return;
 }
-
-function getWeight(w){
-  return Number(w.weight ?? w.kg ?? 0) || 0;
-}
-function getSets(w){
-  return Number(w.sets ?? 1) || 1;
-}
-function getReps(w){
-  return Number(w.reps ?? 0) || 0;
-}
-function getExercise(w){
-  return String(w.exercise ?? w.name ?? 'Упражнение');
-}
-function getDate(w){
-  return String(w.date ?? w.createdAt ?? '').slice(0,10);
+data.workouts.push({id:Date.now(),date,exercise,weight,reps,sets});
+save();
+document.getElementById('exercise').value='';
+document.getElementById('exerciseSearch').value='';
+document.getElementById('weight').value='';
+document.getElementById('reps').value='';
+document.getElementById('sets').value='';
+renderExerciseList();
+alert('Упражнение сохранено!');
+showPage('home');
 }
 
 function updateHome(){
-  const list=data.workouts;
-  const volume=list.reduce((sum,w)=>sum+getWeight(w)*getSets(w)*getReps(w),0);
-  const exercises=new Set(list.map(getExercise));
-  const best=list.reduce((m,w)=>Math.max(m,getWeight(w)),0);
-  const dates=new Set(list.map(getDate));
-  document.getElementById('totalWorkouts').textContent=dates.size;
-  document.getElementById('totalVolume').textContent=Math.round(volume).toLocaleString('ru-RU');
-  document.getElementById('totalExercises').textContent=exercises.size;
-  document.getElementById('bestWeight').textContent=best;
-  const last=[...list].sort((a,b)=>getDate(b).localeCompare(getDate(a)))[0];
-  document.getElementById('lastWorkout').innerHTML=last
-    ? `<strong>${escapeHTML(getExercise(last))}</strong><br><span class="muted">${escapeHTML(getDate(last))} · ${getWeight(last)} кг × ${getReps(last)} повторений × ${getSets(last)} подходов</span>`
-    : 'Пока нет записей. Добавь первую тренировку!';
+const list=data.workouts;
+const volume=list.reduce((s,w)=>s+weightOf(w)*setsOf(w)*repsOf(w),0);
+const dates=new Set(list.map(dateOf));
+const names=new Set(list.map(nameOf));
+const best=list.reduce((m,w)=>Math.max(m,weightOf(w)),0);
+document.getElementById('totalWorkouts').textContent=dates.size;
+document.getElementById('totalVolume').textContent=Math.round(volume).toLocaleString('ru-RU');
+document.getElementById('totalExercises').textContent=names.size;
+document.getElementById('bestWeight').textContent=best;
+const last=[...list].sort((a,b)=>dateOf(b).localeCompare(dateOf(a)))[0];
+document.getElementById('lastWorkout').innerHTML=last
+?`<strong>${esc(nameOf(last))}</strong><br><span class="muted">${esc(dateOf(last))} · ${weightOf(last)} кг × ${repsOf(last)} × ${setsOf(last)} подходов</span>`
+:'Пока нет записей. Добавь первую тренировку!';
 }
 
 function renderHistory(){
-  const list=[...data.workouts].sort((a,b)=>getDate(b).localeCompare(getDate(a)));
-  const target=document.getElementById('historyList');
-  if(!list.length){
-    target.innerHTML='<div class="empty">История пока пуста</div>';
-    return;
-  }
-  target.innerHTML=list.map(w=>`
-    <div class="item">
-      <span class="right">${getWeight(w)} кг</span>
-      <strong>${escapeHTML(getExercise(w))}</strong>
-      <small>${escapeHTML(getDate(w))} · ${getSets(w)} подходов × ${getReps(w)} повторений</small>
-      <div style="text-align:right;margin-top:9px">
-        <button class="danger" onclick="deleteWorkout(${Number(w.id)||0})">Удалить</button>
-      </div>
-    </div>`).join('');
+const list=[...data.workouts].sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+document.getElementById('historyList').innerHTML=list.length?list.map(w=>`
+<div class="item">
+<strong>${esc(nameOf(w))}</strong>
+<span class="pill">${weightOf(w)} кг</span>
+<span class="pill">${setsOf(w)} × ${repsOf(w)}</span>
+<div class="small">${esc(dateOf(w))}</div>
+<button class="danger" style="margin-top:9px" onclick="deleteWorkout(${Number(w.id)||0})">Удалить</button>
+</div>`).join(''):'<div class="empty">История пока пуста</div>';
 }
-
 function deleteWorkout(id){
-  if(!confirm('Удалить эту запись?')) return;
-  data.workouts=data.workouts.filter(w=>Number(w.id)!==id);
-  save();
-  renderHistory();
-  updateHome();
+if(!confirm('Удалить эту запись?'))return;
+data.workouts=data.workouts.filter(w=>Number(w.id)!==id);
+save();renderHistory();updateHome();
 }
 
 function setupChart(){
-  const select=document.getElementById('chartExercise');
-  const current=select.value;
-  const names=[...new Set(data.workouts.map(getExercise))];
-  select.innerHTML=names.length
-    ? names.map(n=>`<option value="${escapeAttr(n)}">${escapeHTML(n)}</option>`).join('')
-    : '<option value="">Пока нет записей</option>';
-  if(names.includes(current)) select.value=current;
-  drawChart();
+const names=[...new Set(data.workouts.map(nameOf))];
+const select=document.getElementById('chartExercise');
+const old=select.value;
+select.innerHTML=names.length?names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''):'<option value="">Нет записей</option>';
+if(names.includes(old))select.value=old;
+drawChart();
 }
-
 function drawChart(){
-  const canvas=document.getElementById('chart');
-  const ctx=canvas.getContext('2d');
-  const name=document.getElementById('chartExercise').value;
-  const list=data.workouts.filter(w=>getExercise(w)===name)
-    .sort((a,b)=>getDate(a).localeCompare(getDate(b)));
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  if(!list.length){
-    document.getElementById('chartInfo').textContent='Добавь записи, чтобы увидеть график.';
-    return;
-  }
-  const values=list.map(getWeight);
-  const max=Math.max(...values,1)*1.2;
-  const min=Math.min(...values,0);
-  const left=45,right=canvas.width-20,top=20,bottom=canvas.height-40;
-  ctx.strokeStyle='#303830';
-  ctx.lineWidth=1;
-  for(let i=0;i<5;i++){
-    const y=top+(bottom-top)*i/4;
-    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
-  }
-  ctx.fillStyle='#929b90';ctx.font='16px sans-serif';
-  ctx.fillText('кг',8,20);
-  ctx.strokeStyle='#b7f34a';ctx.lineWidth=4;
-  ctx.beginPath();
-  list.forEach((w,i)=>{
-    const x=list.length===1?(left+right)/2:left+(right-left)*i/(list.length-1);
-    const y=bottom-(getWeight(w)-min)/(max-min||1)*(bottom-top);
-    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-  list.forEach((w,i)=>{
-    const x=list.length===1?(left+right)/2:left+(right-left)*i/(list.length-1);
-    const y=bottom-(getWeight(w)-min)/(max-min||1)*(bottom-top);
-    ctx.fillStyle='#b7f34a';ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();
-  });
-  document.getElementById('chartInfo').textContent=
-    `Записей: ${list.length} · Последний вес: ${values[values.length-1]} кг`;
+const c=document.getElementById('chart'),ctx=c.getContext('2d');
+const name=document.getElementById('chartExercise').value;
+const list=data.workouts.filter(w=>nameOf(w)===name).sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
+ctx.clearRect(0,0,c.width,c.height);
+if(!list.length){document.getElementById('chartInfo').textContent='Добавь записи для графика.';return}
+const vals=list.map(weightOf),max=Math.max(...vals,1)*1.2,min=Math.min(...vals,0);
+const l=45,r=580,t=20,b=255;
+ctx.strokeStyle='#343c34';ctx.lineWidth=1;
+for(let i=0;i<5;i++){let y=t+(b-t)*i/4;ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke()}
+ctx.strokeStyle='#b7f34a';ctx.lineWidth=4;ctx.beginPath();
+list.forEach((w,i)=>{let x=list.length===1?(l+r)/2:l+(r-l)*i/(list.length-1);let y=b-(weightOf(w)-min)/(max-min||1)*(b-t);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+ctx.stroke();
+list.forEach((w,i)=>{let x=list.length===1?(l+r)/2:l+(r-l)*i/(list.length-1);let y=b-(weightOf(w)-min)/(max-min||1)*(b-t);ctx.fillStyle='#b7f34a';ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill()});
+document.getElementById('chartInfo').textContent=`Записей: ${list.length} · Последний вес: ${vals.at(-1)} кг`;
 }
 
-function useProgram(name,exercises){
-  const box=document.getElementById('programChoice');
-  box.style.display='block';
-  box.innerHTML=`<h3>Выбрана программа: ${escapeHTML(name)}</h3>
-    <p class="muted">${escapeHTML(exercises)}</p>
-    <button class="full" onclick="showPage('add')">Перейти к записи</button>`;
+function chooseProgram(name,exercises){
+const box=document.getElementById('programChoice');box.style.display='block';
+box.innerHTML=`<h3>Выбрана программа: ${esc(name)}</h3><p class="muted">${esc(exercises)}</p><button class="full" onclick="loadProgram('${esc(exercises).replace(/'/g,"\\'")}')">Начать тренировку</button>`;
+}
+function loadProgram(text){
+const names=text.split(',');
+showPage('add');
+document.getElementById('exercise').value=names[0]||'';
 }
 
-let timerSeconds=90;
-let timerRemaining=90;
-let timerInterval=null;
+let timerSeconds=90,timerRemaining=90,timerInterval=null;
 function updateTimer(){
-  const m=Math.floor(timerRemaining/60);
-  const s=timerRemaining%60;
-  document.getElementById('timerDisplay').textContent=
-    String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+document.getElementById('timerDisplay').textContent=String(Math.floor(timerRemaining/60)).padStart(2,'0')+':'+String(timerRemaining%60).padStart(2,'0');
 }
-function setTimer(seconds){
-  clearInterval(timerInterval);timerInterval=null;
-  timerSeconds=seconds;timerRemaining=seconds;
-  document.getElementById('timerButton').textContent='Старт';
-  updateTimer();
-}
+function setTimer(s){clearInterval(timerInterval);timerInterval=null;timerSeconds=s;timerRemaining=s;document.getElementById('timerButton').textContent='Старт';updateTimer()}
 function toggleTimer(){
-  if(timerInterval){
-    clearInterval(timerInterval);timerInterval=null;
-    document.getElementById('timerButton').textContent='Продолжить';
-    return;
-  }
-  if(timerRemaining<=0)timerRemaining=timerSeconds;
-  document.getElementById('timerButton').textContent='Пауза';
-  timerInterval=setInterval(()=>{
-    timerRemaining--;
-    updateTimer();
-    if(timerRemaining<=0){
-      clearInterval(timerInterval);timerInterval=null;
-      document.getElementById('timerButton').textContent='Старт снова';
-      alert('Время отдыха закончилось!');
-    }
-  },1000);
+if(timerInterval){clearInterval(timerInterval);timerInterval=null;document.getElementById('timerButton').textContent='Продолжить';return}
+if(timerRemaining<=0)timerRemaining=timerSeconds;
+document.getElementById('timerButton').textContent='Пауза';
+timerInterval=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;document.getElementById('timerButton').textContent='Старт снова';alert('Время отдыха закончилось!')}},1000);
 }
-function resetTimer(){
-  clearInterval(timerInterval);timerInterval=null;
-  timerRemaining=timerSeconds;
-  document.getElementById('timerButton').textContent='Старт';
-  updateTimer();
-}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRemaining=timerSeconds;document.getElementById('timerButton').textContent='Старт';updateTimer()}
 
 function saveBody(){
-  data.body={
-    weight:document.getElementById('bodyWeight').value,
-    height:document.getElementById('height').value,
-    goal:document.getElementById('goal').value
-  };
-  save();renderBody();alert('Параметры сохранены!');
+data.body={weight:document.getElementById('bodyWeight').value,height:document.getElementById('height').value,goal:document.getElementById('goal').value};
+save();renderBody();alert('Параметры сохранены!');
 }
 function renderBody(){
-  const b=data.body||{};
-  document.getElementById('bodyWeight').value=b.weight||'';
-  document.getElementById('height').value=b.height||'';
-  document.getElementById('goal').value=b.goal||'Набор мышечной массы';
-  document.getElementById('bodyInfo').textContent=
-    b.weight||b.height
-    ? `Вес: ${b.weight||'—'} кг · Рост: ${b.height||'—'} см · Цель: ${b.goal||'не указана'}`
-    : 'Пока параметры не заполнены.';
+const b=data.body||{};
+document.getElementById('bodyWeight').value=b.weight||'';
+document.getElementById('height').value=b.height||'';
+document.getElementById('goal').value=b.goal||'Набор мышечной массы';
+document.getElementById('bodyInfo').textContent=b.weight||b.height?`Вес: ${b.weight||'—'} кг · Рост: ${b.height||'—'} см · Цель: ${b.goal||'—'}`:'Пока параметры не заполнены.';
 }
 
 function exportData(){
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='gymprogress-backup.json';
-  document.body.appendChild(a);a.click();a.remove();
-  URL.revokeObjectURL(url);
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='gymprogress-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-
 function importData(event){
-  const file=event.target.files[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const imported=JSON.parse(reader.result);
-      if(!imported || !Array.isArray(imported.workouts))throw new Error();
-      if(!confirm('Заменить текущие данные данными из резервной копии?'))return;
-      data=imported;
-      if(!data.body)data.body={};
-      save();updateHome();renderHistory();renderBody();
-      alert('Резервная копия восстановлена.');
-    }catch(e){alert('Не удалось прочитать файл. Проверь, что это резервная копия GymProgress.');}
-  };
-  reader.readAsText(file);
+const file=event.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const imported=JSON.parse(reader.result);
+if(!imported||!Array.isArray(imported.workouts))throw new Error();
+if(!confirm('Заменить текущие данные резервной копией?'))return;
+data=imported;if(!data.body)data.body={};save();updateHome();renderHistory();renderBody();alert('Данные восстановлены!');
+}catch(e){alert('Не удалось прочитать файл резервной копии.')}
+};
+reader.readAsText(file);
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-function escapeAttr(value){return escapeHTML(value);}
-
-document.getElementById('workDate').value=
-  new Date().toLocaleDateString('en-CA');
-updateHome();
-renderBody();
-updateTimer();
+document.getElementById('workDate').value=new Date().toLocaleDateString('en-CA');
+renderExerciseList();updateHome();renderBody();updateTimer();
 </script>
 </body>
 </html>
