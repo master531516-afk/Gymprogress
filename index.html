@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101310">
-<title>GymProgress 4.0</title>
+<title>GymProgress 4.4</title>
 <style>
 :root{--bg:#101310;--panel:#1b201b;--panel2:#252c25;--green:#b7f34a;--text:#f4f6ef;--muted:#929b90;--line:#343c34;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:100px}
@@ -19,7 +19,7 @@ button{border:0;border-radius:13px;padding:15px;background:var(--green);color:#1
 </style>
 </head>
 <body>
-<header><div><div class="logo">GYM<span>PROGRESS</span></div><div class="subtitle">Твой путь к лучшей форме · 4.0</div></div><div style="font-size:26px">🏋️</div></header>
+<header><div><div class="logo">GYM<span>PROGRESS</span></div><div class="subtitle">Твой путь к лучшей форме · 4.4</div></div><div style="font-size:26px">🏋️</div></header>
 <main class="container">
 <section class="page active" id="home"><h2>Главная</h2><div class="card"><div class="muted">Твой прогресс</div><div class="stats" style="margin-top:13px">
 <div class="stat"><small>Тренировок</small><strong id="totalWorkouts">0</strong></div><div class="stat"><small>Общий объём</small><strong id="totalVolume">0</strong><small>кг</small></div>
@@ -30,7 +30,7 @@ button{border:0;border-radius:13px;padding:15px;background:var(--green);color:#1
 
 <section class="page" id="add"><h2>Тренировка</h2><div class="card" id="startWorkoutCard"><h3>Новая тренировка</h3><label>Дата</label><input type="date" id="sessionDate"><button class="full" onclick="startWorkout()">＋ Начать тренировку</button></div>
 <div id="activeWorkoutArea" style="display:none"><div class="card"><div class="row" style="align-items:center"><h3 style="flex:1">Текущая тренировка</h3><span class="pr">● Активна</span></div><div class="muted" id="sessionDateLabel"></div><div class="small" id="sessionSummary" style="margin-top:7px"></div><div id="sessionExercises"></div></div>
-<div class="card"><h3>Добавить упражнение</h3><label>Группа мышц</label><select id="muscleGroup" onchange="renderExerciseList()"><option>Все</option><option>Грудь</option><option>Спина</option><option>Ноги</option><option>Плечи</option><option>Бицепс</option><option>Трицепс</option><option>Ягодицы</option><option>Икры</option><option>Предплечья</option><option>Пресс</option></select><label>Поиск</label><input id="exerciseSearch" placeholder="Например, жим лёжа" oninput="renderExerciseList()"><div class="exercise-list" id="exerciseList"></div><label>Своё упражнение</label><input id="exercise" placeholder="Название упражнения"><button class="full" onclick="addSessionExercise()">Добавить упражнение</button></div>
+<div class="card"><h3>Добавить упражнение</h3><label>Группа мышц</label><select id="muscleGroup" onchange="renderExerciseList()"><option>Все</option><option>Грудь</option><option>Спина</option><option>Ноги</option><option>Плечи</option><option>Бицепс</option><option>Трицепс</option><option>Ягодицы</option><option>Икры</option><option>Предплечья</option><option>Пресс</option><option>Квадрицепсы</option><option>Задняя поверхность бедра</option><option>Трапеции</option><option>Ротаторная манжета</option></select><label>Поиск</label><input id="exerciseSearch" placeholder="Например, жим лёжа" oninput="renderExerciseList()"><div class="exercise-list" id="exerciseList"></div><label>Своё упражнение</label><input id="exercise" placeholder="Название упражнения"><button class="full" onclick="addSessionExercise()">Добавить упражнение</button></div>
 <button class="full" onclick="finishWorkout()">Завершить тренировку</button><button class="full secondary" onclick="cancelWorkout()">Отменить тренировку</button></div></section>
 
 <section class="page" id="history"><h2>История тренировок</h2><div class="card"><div id="historyList"></div></div><div class="card"><h3>Резервная копия</h3><p class="muted">Сохраняй данные в файл, чтобы не потерять историю.</p><button class="full" onclick="exportData()">Скачать резервную копию</button><label>Восстановить из файла</label><input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)"></div></section>
@@ -39,7 +39,7 @@ button{border:0;border-radius:13px;padding:15px;background:var(--green);color:#1
 <div class="card"><h3>📅 Запланировать тренировку</h3>
 <label>Название тренировки</label><input id="plannedName" placeholder="Например, Грудь и трицепс">
 <label>Дата тренировки</label><input type="date" id="plannedDate">
-<label>Группа мышц</label><select id="plannedGroup" onchange="renderPlannedExerciseList()"><option>Все</option><option>Грудь</option><option>Спина</option><option>Ноги</option><option>Плечи</option><option>Бицепс</option><option>Трицепс</option><option>Ягодицы</option><option>Икры</option><option>Предплечья</option><option>Пресс</option></select>
+<label>Группа мышц</label><select id="plannedGroup" onchange="renderPlannedExerciseList()"><option>Все</option><option>Грудь</option><option>Спина</option><option>Ноги</option><option>Плечи</option><option>Бицепс</option><option>Трицепс</option><option>Ягодицы</option><option>Икры</option><option>Предплечья</option><option>Пресс</option><option>Квадрицепсы</option><option>Задняя поверхность бедра</option><option>Трапеции</option><option>Ротаторная манжета</option></select>
 <label>Найти упражнение</label><input id="plannedSearch" placeholder="Например, жим лёжа" oninput="renderPlannedExerciseList()">
 <div class="exercise-list" id="plannedExerciseList"></div>
 <div class="section-title"><strong>Выбрано: <span id="plannedCount">0</span></strong></div>
@@ -67,8 +67,21 @@ const catalog={
  'Ягодицы':['Ягодичный мостик','Ягодичный мостик со штангой','Хип-траст в тренажёре','Отведение ноги назад в кроссовере','Отведение ноги назад в тренажёре','Разведение ног в тренажёре','Отведение ноги в сторону с резинкой','Выпады назад с акцентом на ягодицы','Румынская тяга с гантелями','Шаги на платформу'],
  'Икры':['Подъём на носки стоя','Подъём на носки сидя','Подъём на носки в тренажёре','Подъём на носки в жиме ногами','Подъём на носки на одной ноге'],
  'Предплечья':['Сгибание запястий со штангой','Сгибание запястий с гантелями','Разгибание запястий со штангой','Обратные сгибания со штангой','Фермерская прогулка','Удержание блинов пальцами'],
- 'Пресс':['Скручивания','Обратные скручивания','Подъём ног лёжа','Подъём коленей в висе','Подъём ног в висе','Планка','Боковая планка','Скручивания на блоке','Русские скручивания','Велосипед','Dead bug','Колесо для пресса']
+ 'Пресс':['Скручивания','Обратные скручивания','Подъём ног лёжа','Подъём коленей в висе','Подъём ног в висе','Планка','Боковая планка','Скручивания на блоке','Русские скручивания','Велосипед','Dead bug','Колесо для пресса','Планка с касанием плеч','V-образные скручивания','Подъём таза лёжа','Дровосек на блоке','Паллоф-пресс','Удержание hollow body'],
+ 'Квадрицепсы':['Разгибание ног в тренажёре','Приседания со штангой на спине','Фронтальные приседания','Гакк-приседания','Жим ногами узкой постановкой','Болгарские сплит-приседания','Выпады вперёд','Обратные выпады','Приседания с пятками на блинах','Сисси-приседания','Пистолетик к опоре','Шаги на платформу','Приседания в тренажёре Смита'],
+ 'Задняя поверхность бедра':['Сгибание ног лёжа','Сгибание ног сидя','Сгибание ног стоя','Румынская тяга со штангой','Румынская тяга с гантелями','Становая тяга на прямых ногах','Нордические сгибания','Доброе утро со штангой','Тяга каната между ног','Ягодичный мост с акцентом на бицепс бедра'],
+ 'Трапеции':['Шраги со штангой','Шраги с гантелями','Шраги в тренажёре','Шраги в Смите','Тяга штанги к подбородку широким хватом','Фермерская прогулка','Подъём плеч на блоке','Тяга верхнего блока к груди'],
+ 'Ротаторная манжета':['Внешнее вращение плеча на блоке','Внешнее вращение плеча с резинкой','Внешнее вращение лёжа на боку','Внутреннее вращение плеча на блоке','Разведение рук с резинкой','Подъём рук Y-T-W','Face pull с внешней ротацией','Изометрическая внешняя ротация']
 };
+// Дополнительные варианты для основных групп
+catalog['Грудь'].push('Жим гантелей нейтральным хватом','Жим в тренажёре сидя','Отжимания с ногами на возвышении','Отжимания с узкой постановкой рук','Сведение рук в кроссовере на уровне груди','Пуловер на блоке','Жим одной рукой в кроссовере');
+catalog['Спина'].push('Тяга верхнего блока одной рукой','Тяга горизонтального блока широким хватом','Тяга гантелей в наклоне','Тяга landmine','Тяга штанги Pendlay','Подтягивания с резинкой','Обратная гиперэкстензия','Тяга прямыми руками на блоке');
+catalog['Плечи'].push('Махи в наклоне на заднюю дельту','Махи одной рукой на блоке','Жим в тренажёре на плечи','Жим гантелей нейтральным хватом','Подъём рук в стороны с паузой','Разведение на заднюю дельту в кроссовере');
+catalog['Бицепс'].push('Сгибание рук на скамье под углом','Сгибание рук на блоке за корпусом','Обратные сгибания EZ-грифом','Сгибание одной гантели молотком','Зоттман-сгибания','Сгибание на бицепс в тренажёре');
+catalog['Трицепс'].push('Разгибание одной руки на блоке','Разгибание рук с EZ-грифом из-за головы','JM-жим','Разгибание руки в наклоне','Отжимания от скамьи','Жим в тренажёре узким хватом');
+catalog['Ягодицы'].push('Отведение бедра в тренажёре','Кикбэк с резинкой','Хип-траст на одной ноге','Приседания сумо','Боковые выпады','Крабьи шаги с резинкой','Pull-through на блоке');
+catalog['Икры'].push('Подъём на носки в Смите','Подъём на носки стоя на ступени','Подъём на носки осликом','Подъём носков на себя у стены');
+catalog['Предплечья'].push('Вис на перекладине','Обратное сгибание запястий с гантелями','Пронация предплечья с гантелью','Супинация предплечья с гантелью','Сжимание эспандера');
 function save(){localStorage.setItem(KEY,JSON.stringify({...data,activeWorkout}))}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function weightOf(w){return Number(w.weight??w.kg??0)||0}function repsOf(w){return Number(w.reps??0)||0}function nameOf(w){return String(w.exercise??w.name??'Упражнение')}function dateOf(w){return String(w.date??'').slice(0,10)}
@@ -82,7 +95,7 @@ function startWorkout(){if(activeWorkout){alert('У тебя уже есть н�
 function addSessionExercise(){if(!activeWorkout)return;let n=document.getElementById('exercise').value.trim();if(!n){alert('Выбери упражнение или введи название.');return}if(activeWorkout.exercises.some(x=>x.name===n)){alert('Упражнение уже добавлено.');return}activeWorkout.exercises.push({id:Date.now()+Math.random(),name:n,sets:[]});document.getElementById('exercise').value='';save();renderActiveWorkout()}
 function previousSet(n){let a=data.workouts.filter(w=>nameOf(w)===n).sort((x,y)=>dateOf(y).localeCompare(dateOf(x)));return a[0]||null}
 function renderActiveWorkout(){let start=document.getElementById('startWorkoutCard'),area=document.getElementById('activeWorkoutArea');if(!activeWorkout){start.style.display='block';area.style.display='none';document.getElementById('sessionDate').value=new Date().toLocaleDateString('en-CA');return}start.style.display='none';area.style.display='block';document.getElementById('sessionDateLabel').textContent='Дата: '+activeWorkout.date;let count=activeWorkout.exercises.reduce((s,e)=>s+e.sets.length,0);let vol=activeWorkout.exercises.reduce((s,e)=>s+e.sets.reduce((a,x)=>a+x.weight*x.reps,0),0);document.getElementById('sessionSummary').textContent=`Упражнений: ${activeWorkout.exercises.length} · Подходов: ${count} · Объём: ${Math.round(vol)} кг`;
-document.getElementById('sessionExercises').innerHTML=activeWorkout.exercises.map((ex,i)=>{let p=previousSet(ex.name);return `<div class="session-exercise"><h3>${esc(ex.name)}</h3><div class="previous-info">${p?`Прошлый раз: ${weightOf(p)} кг × ${repsOf(p)} · подсказка для нового подхода`: 'Первое выполнение упражнения'}</div>${ex.sets.map((s,j)=>`<div class="set-row"><div>${j+1}</div><div class="set-done">${s.weight} кг</div><div class="set-done">${s.reps} повт.</div><button class="secondary" onclick="editSet(${ex.id},${j})">✎</button></div><div class="actions"><button class="secondary" onclick="deleteSet(${ex.id},${j})">Удалить подход</button></div>`).join('')}
+document.getElementById('sessionExercises').innerHTML=activeWorkout.exercises.map((ex,i)=>{let p=previousSet(ex.name);return `<div class="session-exercise"><h3>${esc(ex.name)}</h3>${ex.targetSets?`<div class="pill">План: ${ex.targetSets} подхода</div>`:``}<div class="previous-info">${p?`Прошлый раз: ${weightOf(p)} кг × ${repsOf(p)} · подсказка для нового подхода`: 'Первое выполнение упражнения'}</div>${ex.sets.map((s,j)=>`<div class="set-row"><div>${j+1}</div><div class="set-done">${s.weight} кг</div><div class="set-done">${s.reps} повт.</div><button class="secondary" onclick="editSet(${ex.id},${j})">✎</button></div><div class="actions"><button class="secondary" onclick="deleteSet(${ex.id},${j})">Удалить подход</button></div>`).join('')}
 <div class="set-row"><div>${ex.sets.length+1}</div><input id="w_${ex.id}" type="number" min="0" step=".5" placeholder="${p?weightOf(p)+' кг':'Вес'}" value="${p?weightOf(p):''}"><input id="r_${ex.id}" type="number" min="1" step="1" placeholder="${p?repsOf(p)+' повт.':'Повторы'}" value="${p?repsOf(p):''}"><span class="small">Новый</span></div><button class="full" onclick="completeSet(${ex.id})">✓ Завершить подход</button>
 <div class="actions"><button class="secondary" onclick="moveExercise(${i},-1)" ${i===0?'disabled':''}>↑ Выше</button><button class="secondary" onclick="moveExercise(${i},1)" ${i===activeWorkout.exercises.length-1?'disabled':''}>↓ Ниже</button><button class="danger" onclick="removeSessionExercise(${ex.id})">Удалить упражнение</button></div></div>`}).join('')||'<div class="empty">Добавь первое упражнение!</div>'}
 function completeSet(id){let ex=activeWorkout.exercises.find(x=>x.id===id),wi=document.getElementById('w_'+id),ri=document.getElementById('r_'+id),w=Number(wi.value),r=Number(ri.value);if(wi.value===''||!Number.isFinite(w)||w<0||ri.value===''||!Number.isInteger(r)||r<1){alert('Введи корректные вес и повторы.');return}let sid=Date.now()+Math.floor(Math.random()*9999);let s={id:sid,weight:w,reps:r};ex.sets.push(s);data.workouts.push({id:sid,date:activeWorkout.date,exercise:ex.name,weight:w,reps:r,sets:1,sessionId:activeWorkout.id});save();renderActiveWorkout();setTimer(90);toggleTimer()}
@@ -102,7 +115,9 @@ function drawChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d
 function renderComparison(){let names=[...new Set(data.workouts.map(nameOf))],n=document.getElementById('chartExercise').value||names[0],a=data.workouts.filter(w=>nameOf(w)===n).sort((x,y)=>dateOf(y).localeCompare(dateOf(x)));document.getElementById('comparison').textContent=a.length>=2?`${n}: прошлый подход ${weightOf(a[1])} кг × ${repsOf(a[1])}; последний ${weightOf(a[0])} кг × ${repsOf(a[0])}. Изменение веса: ${(weightOf(a[0])-weightOf(a[1])>=0?'+':'')+(weightOf(a[0])-weightOf(a[1]))} кг.`:'Для сравнения нужно минимум два подхода в разные записи.'}
 const oldDrawChart=drawChart;drawChart=function(){oldDrawChart();renderComparison()}
 
-let plannedSelection=[];let plannedEditingId=null;
+let plannedSelection=[];let plannedSetCounts={};let plannedEditingId=null;
+function plannedSets(name){return Math.max(1,Math.min(20,Number(plannedSetCounts[name]||3)))}
+function setPlannedCount(name,value){plannedSetCounts[name]=Math.max(1,Math.min(20,parseInt(value,10)||3));}
 function renderPlannedExerciseList(){
   const group=document.getElementById('plannedGroup');
   const search=document.getElementById('plannedSearch');
@@ -113,15 +128,15 @@ function renderPlannedExerciseList(){
   target.innerHTML=names.map(n=>`<div class="exercise-option ${plannedSelection.includes(n)?'selected':''}" onclick="togglePlannedExercise('${esc(n)}')">${plannedSelection.includes(n)?'✓ ':''}${esc(n)}</div>`).join('')||'<div class="empty">Ничего не найдено</div>';
 }
 function togglePlannedExercise(name){
-  if(plannedSelection.includes(name))plannedSelection=plannedSelection.filter(x=>x!==name);
-  else plannedSelection.push(name);
+  if(plannedSelection.includes(name)){plannedSelection=plannedSelection.filter(x=>x!==name);delete plannedSetCounts[name];}
+  else{plannedSelection.push(name);plannedSetCounts[name]=3;}
   renderPlannedExerciseList();renderPlannedSelection();
 }
 function renderPlannedSelection(){
   const box=document.getElementById('plannedSelected'),count=document.getElementById('plannedCount');
   if(!box||!count)return;
   count.textContent=plannedSelection.length;
-  box.innerHTML=plannedSelection.length?plannedSelection.map((n,i)=>`<span class="planned-chip">${i+1}. ${esc(n)} <span onclick="togglePlannedExercise('${esc(n)}')" style="cursor:pointer">✕</span></span>`).join(''):'Пока ничего не выбрано.';
+  box.innerHTML=plannedSelection.length?plannedSelection.map((n,i)=>`<div class="item"><strong>${i+1}. ${esc(n)}</strong><label>Количество подходов</label><input type="number" min="1" max="20" step="1" value="${plannedSets(n)}" onchange="setPlannedCount('${esc(n)}',this.value)"><button class="secondary full" onclick="togglePlannedExercise('${esc(n)}')">Убрать упражнение</button></div>`).join(''):'Пока ничего не выбрано.';
 }
 function savePlannedWorkout(){
   const name=document.getElementById('plannedName').value.trim()||'Тренировка';
@@ -130,9 +145,9 @@ function savePlannedWorkout(){
   if(!plannedSelection.length){alert('Выбери хотя бы одно упражнение из библиотеки.');return}
   if(plannedEditingId!==null){
     const plan=data.plannedWorkouts.find(x=>Number(x.id)===Number(plannedEditingId));
-    if(plan){plan.name=name;plan.date=date;plan.exercises=[...plannedSelection]}
+    if(plan){plan.name=name;plan.date=date;plan.exercises=[...plannedSelection];plan.setsPerExercise={...plannedSetCounts}}
   }else{
-    data.plannedWorkouts.push({id:Date.now(),name,date,exercises:[...plannedSelection]});
+    data.plannedWorkouts.push({id:Date.now(),name,date,exercises:[...plannedSelection],setsPerExercise:{...plannedSetCounts}});
   }
   const wasEditing=plannedEditingId!==null;
   cancelPlannedEdit(false);
@@ -146,14 +161,14 @@ function editPlannedWorkout(id){
   document.getElementById('plannedDate').value=plan.date||'';
   document.getElementById('plannedGroup').value='Все';
   document.getElementById('plannedSearch').value='';
-  plannedSelection=[...(plan.exercises||[])];
+  plannedSelection=[...(plan.exercises||[])];plannedSetCounts={};plannedSelection.forEach(n=>plannedSetCounts[n]=Number(plan.setsPerExercise?.[n]||3));
   document.getElementById('plannedSaveButton').textContent='Сохранить изменения';
   document.getElementById('plannedCancelEdit').style.display='block';
   renderPlannedExerciseList();renderPlannedSelection();
   document.getElementById('plannedName').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function cancelPlannedEdit(clearFields=true){
-  plannedEditingId=null;plannedSelection=[];
+  plannedEditingId=null;plannedSelection=[];plannedSetCounts={};
   const saveButton=document.getElementById('plannedSaveButton');
   const cancelButton=document.getElementById('plannedCancelEdit');
   if(saveButton)saveButton.textContent='Сохранить запланированную тренировку';
@@ -167,13 +182,13 @@ function cancelPlannedEdit(clearFields=true){
 function renderPlannedWorkouts(){
   const box=document.getElementById('plannedWorkoutList');if(!box)return;
   const plans=[...(data.plannedWorkouts||[])].sort((a,b)=>a.date.localeCompare(b.date));
-  box.innerHTML=plans.length?plans.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><span class="pill">📅 ${esc(p.date)}</span><span class="pill">${p.exercises.length} упражнений</span><div class="small" style="margin-top:8px">${p.exercises.map(esc).join(' · ')}</div><div class="actions"><button onclick="startPlannedWorkout(${Number(p.id)})">Начать тренировку</button><button class="secondary" onclick="editPlannedWorkout(${Number(p.id)})">Изменить</button><button class="danger" onclick="deletePlannedWorkout(${Number(p.id)})">Удалить план</button></div></div>`).join(''):'<div class="empty">Пока нет планов. Создай тренировку выше.</div>';
+  box.innerHTML=plans.length?plans.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><span class="pill">📅 ${esc(p.date)}</span><span class="pill">${p.exercises.length} упражнений</span><span class="pill">${p.exercises.reduce((a,n)=>a+Math.max(1,Number(p.setsPerExercise?.[n]||3)),0)} подходов</span><div class="small" style="margin-top:8px">${p.exercises.map(n=>`${esc(n)} — ${Math.max(1,Number(p.setsPerExercise?.[n]||3))} подх.`).join(' · ')}</div><div class="actions"><button onclick="startPlannedWorkout(${Number(p.id)})">Начать тренировку</button><button class="secondary" onclick="editPlannedWorkout(${Number(p.id)})">Изменить</button><button class="danger" onclick="deletePlannedWorkout(${Number(p.id)})">Удалить план</button></div></div>`).join(''):'<div class="empty">Пока нет планов. Создай тренировку выше.</div>';
 }
 function startPlannedWorkout(id){
   const p=(data.plannedWorkouts||[]).find(x=>Number(x.id)===Number(id));if(!p)return;
   if(activeWorkout){alert('Сначала заверши или отмени текущую тренировку.');return}
   showPage('add');document.getElementById('sessionDate').value=p.date;startWorkout();
-  p.exercises.forEach(n=>activeWorkout.exercises.push({id:Date.now()+Math.random(),name:n,sets:[]}));
+  p.exercises.forEach(n=>activeWorkout.exercises.push({id:Date.now()+Math.random(),name:n,targetSets:Math.max(1,Number(p.setsPerExercise?.[n]||3)),sets:[]}));
   save();renderActiveWorkout();
 }
 function deletePlannedWorkout(id){
