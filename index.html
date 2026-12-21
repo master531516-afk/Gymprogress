@@ -44,7 +44,7 @@ button{border:0;border-radius:13px;padding:15px;background:var(--green);color:#1
 <div class="exercise-list" id="plannedExerciseList"></div>
 <div class="section-title"><strong>Выбрано: <span id="plannedCount">0</span></strong></div>
 <div id="plannedSelected" class="muted small">Пока ничего не выбрано.</div>
-<button class="full" onclick="savePlannedWorkout()">Сохранить запланированную тренировку</button>
+<button class="full" id="plannedSaveButton" onclick="savePlannedWorkout()">Сохранить запланированную тренировку</button><button class="full secondary" id="plannedCancelEdit" style="display:none" onclick="cancelPlannedEdit()">Отменить редактирование</button>
 </div>
 <div class="card"><h3>🗓 Мои запланированные тренировки</h3><div id="plannedWorkoutList" class="muted">Пока нет планов.</div></div>
 <div id="programList"></div><div class="card"><h3>＋ Создать свою программу</h3><label>Название программы</label><input id="newProgramName" placeholder="Например, Моя программа A"><label>Упражнения (каждое с новой строки)</label><textarea id="newProgramExercises" rows="5" style="width:100%;padding:13px;border-radius:12px;background:#111611;color:var(--text);border:1px solid var(--line);font:16px inherit" placeholder="Жим штанги лёжа&#10;Тяга верхнего блока&#10;Приседания"></textarea><button class="full" onclick="saveProgram()">Сохранить программу</button><div id="customPrograms"></div></div></section>
@@ -102,7 +102,7 @@ function drawChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d
 function renderComparison(){let names=[...new Set(data.workouts.map(nameOf))],n=document.getElementById('chartExercise').value||names[0],a=data.workouts.filter(w=>nameOf(w)===n).sort((x,y)=>dateOf(y).localeCompare(dateOf(x)));document.getElementById('comparison').textContent=a.length>=2?`${n}: прошлый подход ${weightOf(a[1])} кг × ${repsOf(a[1])}; последний ${weightOf(a[0])} кг × ${repsOf(a[0])}. Изменение веса: ${(weightOf(a[0])-weightOf(a[1])>=0?'+':'')+(weightOf(a[0])-weightOf(a[1]))} кг.`:'Для сравнения нужно минимум два подхода в разные записи.'}
 const oldDrawChart=drawChart;drawChart=function(){oldDrawChart();renderComparison()}
 
-let plannedSelection=[];
+let plannedSelection=[];let plannedEditingId=null;
 function renderPlannedExerciseList(){
   const group=document.getElementById('plannedGroup');
   const search=document.getElementById('plannedSearch');
@@ -128,17 +128,46 @@ function savePlannedWorkout(){
   const date=document.getElementById('plannedDate').value;
   if(!date){alert('Выбери дату тренировки.');return}
   if(!plannedSelection.length){alert('Выбери хотя бы одно упражнение из библиотеки.');return}
-  data.plannedWorkouts.push({id:Date.now(),name,date,exercises:[...plannedSelection]});
-  save();plannedSelection=[];
-  document.getElementById('plannedName').value='';
+  if(plannedEditingId!==null){
+    const plan=data.plannedWorkouts.find(x=>Number(x.id)===Number(plannedEditingId));
+    if(plan){plan.name=name;plan.date=date;plan.exercises=[...plannedSelection]}
+  }else{
+    data.plannedWorkouts.push({id:Date.now(),name,date,exercises:[...plannedSelection]});
+  }
+  const wasEditing=plannedEditingId!==null;
+  cancelPlannedEdit(false);
+  save();renderPlannedExerciseList();renderPlannedSelection();renderPlannedWorkouts();
+  alert(wasEditing?'Изменения сохранены!':'Тренировка запланирована!');
+}
+function editPlannedWorkout(id){
+  const plan=(data.plannedWorkouts||[]).find(x=>Number(x.id)===Number(id));if(!plan)return;
+  plannedEditingId=plan.id;
+  document.getElementById('plannedName').value=plan.name||'';
+  document.getElementById('plannedDate').value=plan.date||'';
+  document.getElementById('plannedGroup').value='Все';
   document.getElementById('plannedSearch').value='';
-  renderPlannedExerciseList();renderPlannedSelection();renderPlannedWorkouts();
-  alert('Тренировка запланирована!');
+  plannedSelection=[...(plan.exercises||[])];
+  document.getElementById('plannedSaveButton').textContent='Сохранить изменения';
+  document.getElementById('plannedCancelEdit').style.display='block';
+  renderPlannedExerciseList();renderPlannedSelection();
+  document.getElementById('plannedName').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function cancelPlannedEdit(clearFields=true){
+  plannedEditingId=null;plannedSelection=[];
+  const saveButton=document.getElementById('plannedSaveButton');
+  const cancelButton=document.getElementById('plannedCancelEdit');
+  if(saveButton)saveButton.textContent='Сохранить запланированную тренировку';
+  if(cancelButton)cancelButton.style.display='none';
+  if(clearFields){
+    document.getElementById('plannedName').value='';
+    document.getElementById('plannedSearch').value='';
+  }
+  renderPlannedExerciseList();renderPlannedSelection();
 }
 function renderPlannedWorkouts(){
   const box=document.getElementById('plannedWorkoutList');if(!box)return;
   const plans=[...(data.plannedWorkouts||[])].sort((a,b)=>a.date.localeCompare(b.date));
-  box.innerHTML=plans.length?plans.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><span class="pill">📅 ${esc(p.date)}</span><span class="pill">${p.exercises.length} упражнений</span><div class="small" style="margin-top:8px">${p.exercises.map(esc).join(' · ')}</div><div class="actions"><button onclick="startPlannedWorkout(${Number(p.id)})">Начать тренировку</button><button class="danger" onclick="deletePlannedWorkout(${Number(p.id)})">Удалить план</button></div></div>`).join(''):'<div class="empty">Пока нет планов. Создай тренировку выше.</div>';
+  box.innerHTML=plans.length?plans.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><span class="pill">📅 ${esc(p.date)}</span><span class="pill">${p.exercises.length} упражнений</span><div class="small" style="margin-top:8px">${p.exercises.map(esc).join(' · ')}</div><div class="actions"><button onclick="startPlannedWorkout(${Number(p.id)})">Начать тренировку</button><button class="secondary" onclick="editPlannedWorkout(${Number(p.id)})">Изменить</button><button class="danger" onclick="deletePlannedWorkout(${Number(p.id)})">Удалить план</button></div></div>`).join(''):'<div class="empty">Пока нет планов. Создай тренировку выше.</div>';
 }
 function startPlannedWorkout(id){
   const p=(data.plannedWorkouts||[]).find(x=>Number(x.id)===Number(id));if(!p)return;
@@ -149,7 +178,7 @@ function startPlannedWorkout(id){
 }
 function deletePlannedWorkout(id){
   if(!confirm('Удалить запланированную тренировку?'))return;
-  data.plannedWorkouts=data.plannedWorkouts.filter(p=>Number(p.id)!==Number(id));
+  data.plannedWorkouts=data.plannedWorkouts.filter(p=>Number(p.id)!==Number(id));if(plannedEditingId!==null&&Number(plannedEditingId)===Number(id))cancelPlannedEdit();
   save();renderPlannedWorkouts();
 }
 
